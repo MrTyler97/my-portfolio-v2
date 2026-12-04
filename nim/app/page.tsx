@@ -57,12 +57,8 @@ type ProjectVideoProps = {
 
 function ProjectVideo({ src }: ProjectVideoProps) {
   const isYouTube = src.includes('youtube.com') || src.includes('youtu.be')
-  const isImage =
-    src.includes('.png') ||
-    src.includes('.jpg') ||
-    src.includes('.jpeg') ||
-    src.includes('.gif') ||
-    src.includes('.webp')
+  // Case-insensitive so files like .PNG or .JPG are detected
+  const isImage = /\.(png|jpe?g|gif|webp)(\?|$)/i.test(src)
 
   return (
     <MorphingDialog
